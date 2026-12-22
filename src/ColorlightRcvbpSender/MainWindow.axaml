@@ -1,0 +1,209 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ColorlightRcvbpSender.MainWindow"
+        Title="5A-75E parameter sender"
+        Width="1080"
+        Height="980"
+        MinWidth="760"
+        MinHeight="640"
+        Background="#10141A">
+  <Window.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="#E7EEF5"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#10141A"/>
+      <Setter Property="Foreground" Value="#E7EEF5"/>
+      <Setter Property="BorderBrush" Value="#2C3848"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="#10141A"/>
+      <Setter Property="Foreground" Value="#E7EEF5"/>
+      <Setter Property="BorderBrush" Value="#2C3848"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#243041"/>
+      <Setter Property="Foreground" Value="#E7EEF5"/>
+      <Setter Property="BorderBrush" Value="#2C3848"/>
+      <Setter Property="Padding" Value="14,8"/>
+    </Style>
+    <Style Selector="Button.accent">
+      <Setter Property="Background" Value="#F0B429"/>
+      <Setter Property="Foreground" Value="#1A1404"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button:disabled">
+      <Setter Property="Opacity" Value="0.45"/>
+    </Style>
+    <Style Selector="Button.tab.selected:pointerover">
+      <Setter Property="Background" Value="#243041"/>
+      <Setter Property="BorderBrush" Value="#F0B429"/>
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="Background" Value="#3A2424"/>
+      <Setter Property="Foreground" Value="#FF8D7A"/>
+    </Style>
+    <Style Selector="Button.tab">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="Button.tab.selected">
+      <Setter Property="Background" Value="#243041"/>
+      <Setter Property="BorderBrush" Value="#F0B429"/>
+    </Style>
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="#1A212B"/>
+      <Setter Property="BorderBrush" Value="#2C3848"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="16"/>
+    </Style>
+    <Style Selector="Border.metric">
+      <Setter Property="Background" Value="#10141A"/>
+      <Setter Property="BorderBrush" Value="#2C3848"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="MinWidth" Value="140"/>
+    </Style>
+  </Window.Styles>
+
+  <DockPanel Margin="20">
+    <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,16">
+      <TextBlock Text="COLORLIGHT RECEIVING CARD" FontSize="11" LetterSpacing="1.4" Foreground="#F0B429"/>
+      <TextBlock Text="5A-75E parameter sender" FontSize="28" FontWeight="SemiBold"/>
+      <TextBlock Text="Open an .rcvbp file, check the panel settings, then send or save it through a Colorlight player or CLTPlatform."
+                 TextWrapping="Wrap" Foreground="#9AABBD"/>
+      <TextBlock x:Name="StatusText" Text="Ready" Foreground="#9AABBD"/>
+    </StackPanel>
+
+    <Border DockPanel.Dock="Bottom" Classes="panel" Margin="0,12,0,0" Padding="12">
+      <TextBox x:Name="LogBox"
+               IsReadOnly="True"
+               AcceptsReturn="True"
+               TextWrapping="Wrap"
+               MinHeight="72"
+               MaxHeight="110"
+               FontFamily="Consolas,Menlo,monospace"
+               Text="Ready."/>
+    </Border>
+
+    <ScrollViewer>
+      <StackPanel Spacing="14">
+        <Border Classes="panel">
+          <StackPanel Spacing="12">
+            <DockPanel>
+              <Button x:Name="SampleButton" DockPanel.Dock="Right" Content="Load sample file" Click="OnLoadSample"/>
+              <TextBlock Text="1. Parameter file" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Border x:Name="DropZone"
+                    BorderBrush="#2C3848"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="18"
+                    Background="#10141A">
+              <StackPanel Spacing="8" HorizontalAlignment="Center">
+                <TextBlock Text="Drop a .rcvbp file here" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock Text="or choose a file from this computer" Foreground="#9AABBD" HorizontalAlignment="Center"/>
+                <Button x:Name="OpenButton" Content="Choose file" HorizontalAlignment="Center" Click="OnChooseFile"/>
+              </StackPanel>
+            </Border>
+            <StackPanel x:Name="SummaryPanel" IsVisible="False" Spacing="8">
+              <TextBlock x:Name="FileHeading" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              <WrapPanel x:Name="MetricPanel"/>
+              <TextBlock x:Name="WarningText" TextWrapping="Wrap" Foreground="#F0B429"/>
+              <StackPanel x:Name="RecordList" Spacing="4"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="panel">
+          <StackPanel Spacing="12">
+            <TextBlock Text="2. Connection" FontSize="18" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="PlayerTab" Classes="tab selected" Content="Colorlight player" Click="OnPlayerTab"/>
+              <Button x:Name="CltTab" Classes="tab" Content="CLTPlatform" Click="OnCltTab"/>
+              <Button x:Name="DirectTab" Classes="tab" Content="Direct cable" Click="OnDirectTab"/>
+            </StackPanel>
+
+            <StackPanel x:Name="PlayerPanel" Spacing="10">
+              <TextBlock Text="Use this when the 5A-75E is on the output of an A-series or C-series player. Close LEDVISION, PlayerMaster, and LedUpgrade first."
+                         TextWrapping="Wrap" Foreground="#9AABBD"/>
+              <Grid ColumnDefinitions="*,120" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <StackPanel>
+                  <TextBlock Text="Player address" Foreground="#9AABBD" Margin="0,0,0,4"/>
+                  <TextBox x:Name="PlayerHost" Text="192.168.42.129"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="Port" Foreground="#9AABBD" Margin="0,0,0,4"/>
+                  <TextBox x:Name="PlayerPort" Text="80"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1">
+                  <TextBlock Text="User" Foreground="#9AABBD" Margin="0,0,0,4"/>
+                  <TextBox x:Name="PlayerUser" Text="admin"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1">
+                  <TextBlock Text="Password" Foreground="#9AABBD" Margin="0,0,0,4"/>
+                  <TextBox x:Name="PlayerPassword" PasswordChar="•" PlaceholderText="console"/>
+                </StackPanel>
+              </Grid>
+              <TextBlock Text="USB debug cable default is 192.168.42.129. A direct Ethernet cable to the player often uses 169.254.32.1. Player Wi-Fi is often 192.168.43.1. Firmware before 1.70.2 uses password console. Later firmware uses Console@123."
+                         TextWrapping="Wrap" Foreground="#9AABBD" FontSize="12"/>
+              <Button x:Name="PlayerDetectButton" Content="Detect receiving cards" HorizontalAlignment="Left" Click="OnPlayerDetect"/>
+            </StackPanel>
+
+            <StackPanel x:Name="CltPanel" IsVisible="False" Spacing="10">
+              <TextBlock Text="Use this when a Colorlight sender or processor is connected and CLTPlatform is running on this computer. CLTPlatform listens on port 8086."
+                         TextWrapping="Wrap" Foreground="#9AABBD"/>
+              <Grid ColumnDefinitions="*,120" ColumnSpacing="10">
+                <StackPanel>
+                  <TextBlock Text="CLTPlatform address" Foreground="#9AABBD" Margin="0,0,0,4"/>
+                  <TextBox x:Name="CltHost" Text="127.0.0.1"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="Port" Foreground="#9AABBD" Margin="0,0,0,4"/>
+                  <TextBox x:Name="CltPort" Text="8086"/>
+                </StackPanel>
+              </Grid>
+              <Button x:Name="CltDetectButton" Content="Detect senders and receiving cards" HorizontalAlignment="Left" Click="OnCltDetect"/>
+            </StackPanel>
+
+            <StackPanel x:Name="DirectPanel" IsVisible="False" Spacing="10">
+              <TextBlock Text="Plug the 5A-75E into a gigabit Ethernet port on this computer. The card needs 3.8–5.5 V. Either RJ45 port can be the input."
+                         TextWrapping="Wrap" Foreground="#9AABBD"/>
+              <TextBlock Text="Network interface" Foreground="#9AABBD"/>
+              <ComboBox x:Name="InterfaceBox" HorizontalAlignment="Stretch"/>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="RefreshInterfacesButton" Content="Refresh interfaces" Click="OnRefreshInterfaces"/>
+                <Button x:Name="DirectDetectButton" Content="Detect card on this cable" Click="OnDirectDetect"/>
+              </StackPanel>
+              <TextBlock x:Name="PrivilegeText" TextWrapping="Wrap" Foreground="#9AABBD" FontSize="12"/>
+              <TextBlock Text="Detection only reads the card. Sending the parameter file goes through a player or CLTPlatform, which compile the .rcvbp into the packs the card accepts."
+                         TextWrapping="Wrap" Foreground="#9AABBD" FontSize="12"/>
+            </StackPanel>
+
+            <StackPanel x:Name="CardList" Spacing="6"/>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="panel">
+          <StackPanel Spacing="10">
+            <TextBlock Text="3. Send" FontSize="18" FontWeight="SemiBold"/>
+            <TextBlock x:Name="TargetText" Text="Detect a receiving card, then choose it here." TextWrapping="Wrap" Foreground="#9AABBD"/>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="ReadButton" Content="Read back current file" IsEnabled="False" Click="OnReadBack"/>
+              <Button x:Name="SendButton" Classes="accent" Content="Send to card" IsEnabled="False" Click="OnSend"/>
+              <Button x:Name="SaveButton" Classes="danger" Content="Save to receiver" IsEnabled="False" Click="OnSave"/>
+            </StackPanel>
+            <TextBlock Text="Send applies the file until the card is powered off. Save writes flash, so the card keeps these settings after a restart. Read back first if you want a copy of the settings already on the card."
+                       TextWrapping="Wrap" Foreground="#9AABBD" FontSize="12"/>
+            <StackPanel x:Name="SaveConfirmPanel" IsVisible="False" Spacing="4">
+              <TextBlock Text="Type SAVE to write flash" Foreground="#FF8D7A"/>
+              <TextBox x:Name="SaveConfirmBox" Width="160" HorizontalAlignment="Left"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

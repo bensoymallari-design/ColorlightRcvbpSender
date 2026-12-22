@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ColorlightRcvbpSender.Core/ColorlightRcvbpSender.Core.csproj" />
+    <Project Path="src/ColorlightRcvbpSender/ColorlightRcvbpSender.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ColorlightRcvbpSender.Tests/ColorlightRcvbpSender.Tests.csproj" />
+  </Folder>
+</Solution>
