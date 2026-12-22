@@ -1,6 +1,6 @@
 # 5A-75E parameter sender
 
-Local app for opening a Colorlight `.rcvbp` file and sending it to a **5A-75E** receiving card.
+Avalonia desktop app for opening a Colorlight `.rcvbp` file and sending it to a **5A-75E** receiving card. It uses the same .NET 10 and Avalonia 12 layout as the other Colorlight desktop apps.
 
 The receiving card does not take the `.rcvbp` file as raw bytes. Colorlight software compiles the file into parameter packs. This app does that through one of the official local interfaces:
 
@@ -11,27 +11,35 @@ A direct gigabit cable from this computer to the 5A-75E can detect the card and 
 
 ## Run
 
-Node.js 20 or newer.
+.NET 10 SDK.
 
 ```sh
-npm start
+dotnet run --project src/ColorlightRcvbpSender/ColorlightRcvbpSender.csproj
 ```
 
-Open [http://127.0.0.1:8787](http://127.0.0.1:8787).
+## Windows build
 
-The server listens only on this computer.
+```sh
+dotnet publish src/ColorlightRcvbpSender/ColorlightRcvbpSender.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/win-x64
+```
+
+The published program is `publish/win-x64/ColorlightRcvbpSender.exe`.
+
+Direct-cable detection on Windows needs [Npcap](https://npcap.com) with WinPcap API-compatible mode, and the app should be started as Administrator. On Linux, start the app with `sudo`.
 
 ## Use
 
-1. Open the `.rcvbp` or `.rcvp` file. The page shows module size, scan, control area, chip id, and the records inside the file.
+1. Open the `.rcvbp` or `.rcvp` file. The window shows module size, scan, control area, chip id, and the records inside the file.
 2. Choose how the 5A-75E is connected.
    - **Player:** enter the player address. Defaults are `192.168.42.129` on the USB debug cable, `169.254.32.1` on a direct Ethernet cable, and `192.168.43.1` on the player hotspot. User is `admin`. Firmware before 1.70.2 uses password `console`. Later firmware uses `Console@123`.
    - **CLTPlatform:** start CLTPlatform, then detect. The sender or processor must already see the receiving card.
-   - **Direct cable:** choose the Ethernet interface. On Linux, detection uses raw Ethernet and runs through `sudo`.
+   - **Direct cable:** choose the Ethernet interface. Detection is read-only.
 3. **Send to card** applies the file until the card loses power.
 4. **Save to receiver** writes flash. Type `SAVE` to confirm. Read the current file back first if you want a copy of the settings already on the card.
 
 Close LEDVISION, PlayerMaster, and LedUpgrade before using the player connection. Those programs hold the same receiver link.
+
+The practice sample in `fixtures/` is only for checking the file inspector. It is not a cabinet configuration.
 
 ## 5A-75E limits used by the file check
 
@@ -46,6 +54,5 @@ A file that opens cleanly still needs a visual check on one cabinet before it is
 ## Tests
 
 ```sh
-npm test
-npm run sample
+dotnet test ColorlightRcvbpSender.slnx
 ```
