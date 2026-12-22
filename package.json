@@ -1,0 +1,12 @@
+{
+  "name": "colorlight-rcvbp-sender",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inspect a Colorlight .rcvbp file and send it to a 5A-75E receiving card.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "sample": "node scripts/write-sample.mjs"
+  }
+}
